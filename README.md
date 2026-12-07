@@ -389,11 +389,6 @@ For the detailed design, see
     production LLM against the security suite.
 -   Improve the web interface and responsive user experience.
 
-## License
-
-This project is licensed under the MIT License. See
-[`LICENSE`](LICENSE).
-
 ------------------------------------------------------------------------
 
 **Built as an end-to-end AI engineering portfolio project**,

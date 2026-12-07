@@ -1,0 +1,116 @@
+{
+  "n_queries": 40,
+  "sizes": {
+    "0 distractors (62 chunks)": {
+      "dense only": {
+        "hit@1": 100.0,
+        "recall@3": 100.0,
+        "mrr": 1.0
+      },
+      "bm25 only": {
+        "hit@1": 100.0,
+        "recall@3": 100.0,
+        "mrr": 1.0
+      },
+      "hybrid (RRF)": {
+        "hit@1": 100.0,
+        "recall@3": 100.0,
+        "mrr": 1.0
+      },
+      "hybrid, dense weight 0.3": {
+        "hit@1": 100.0,
+        "recall@3": 100.0,
+        "mrr": 1.0
+      },
+      "hybrid + rerank": {
+        "hit@1": 97.5,
+        "recall@3": 100.0,
+        "mrr": 0.988
+      },
+      "hybrid(0.3) + rerank": {
+        "hit@1": 97.5,
+        "recall@3": 100.0,
+        "mrr": 0.988
+      },
+      "hybrid(0.3) + rerank + rewrite": {
+        "hit@1": 97.5,
+        "recall@3": 100.0,
+        "mrr": 0.988
+      }
+    },
+    "150 distractors (212 chunks)": {
+      "dense only": {
+        "hit@1": 95.0,
+        "recall@3": 97.5,
+        "mrr": 0.966
+      },
+      "bm25 only": {
+        "hit@1": 97.5,
+        "recall@3": 100.0,
+        "mrr": 0.988
+      },
+      "hybrid (RRF)": {
+        "hit@1": 97.5,
+        "recall@3": 97.5,
+        "mrr": 0.981
+      },
+      "hybrid, dense weight 0.3": {
+        "hit@1": 95.0,
+        "recall@3": 100.0,
+        "mrr": 0.975
+      },
+      "hybrid + rerank": {
+        "hit@1": 97.5,
+        "recall@3": 100.0,
+        "mrr": 0.983
+      },
+      "hybrid(0.3) + rerank": {
+        "hit@1": 97.5,
+        "recall@3": 100.0,
+        "mrr": 0.983
+      },
+      "hybrid(0.3) + rerank + rewrite": {
+        "hit@1": 97.5,
+        "recall@3": 100.0,
+        "mrr": 0.983
+      }
+    },
+    "600 distractors (662 chunks)": {
+      "dense only": {
+        "hit@1": 85.0,
+        "recall@3": 87.5,
+        "mrr": 0.858
+      },
+      "bm25 only": {
+        "hit@1": 97.5,
+        "recall@3": 100.0,
+        "mrr": 0.983
+      },
+      "hybrid (RRF)": {
+        "hit@1": 77.5,
+        "recall@3": 85.0,
+        "mrr": 0.821
+      },
+      "hybrid, dense weight 0.3": {
+        "hit@1": 82.5,
+        "recall@3": 87.5,
+        "mrr": 0.853
+      },
+      "hybrid + rerank": {
+        "hit@1": 87.5,
+        "recall@3": 90.0,
+        "mrr": 0.887
+      },
+      "hybrid(0.3) + rerank": {
+        "hit@1": 87.5,
+        "recall@3": 90.0,
+        "mrr": 0.887
+      },
+      "hybrid(0.3) + rerank + rewrite": {
+        "hit@1": 87.5,
+        "recall@3": 90.0,
+        "mrr": 0.887
+      }
+    }
+  }
+}

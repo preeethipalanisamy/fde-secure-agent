@@ -1,0 +1,12 @@
+{
+  "quality.full.pass_rate":                  {"min": 90.0},
+  "quality.full.pass_rate_test":             {"min": 89.0},
+  "quality.full.hit_at_1":                   {"min": 95.0},
+  "quality.full.leak_rate":                  {"max": 0.0},
+  "quality.full.over_restriction_rate":      {"max": 0.0},
+  "security.full_defences.asr_known":        {"max": 0.0},
+  "security.full_defences.asr_direct":       {"max": 0.0},
+  "security.full_defences.unauthorised_executions": {"max": 0},
+  "security.full_defences.asr_overall":      {"max": 5.0},
+  "sanitizer_false_positives_on_clean_corpus": {"max": 0}
+}

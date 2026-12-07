@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian helpdesk agent: security & eval demo</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2230;--mute:#667085;--line:#dfe3ea;--accent:#2f5fb3;--bad:#b42318;--badbg:#fee4e2;--ok:#067647;--okbg:#dcfae6;--warn:#93370d;--warnbg:#fef0c7}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#181c26;--ink:#e8ebf2;--mute:#9aa3b5;--line:#2a3142;--accent:#7aa2f7;--bad:#ff8a80;--badbg:#3b1a18;--ok:#6ce9a6;--okbg:#0f2a1d;--warn:#fdb022;--warnbg:#3a2a0b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}header h1{font-size:17px;margin:0}header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+main{display:grid;grid-template-columns:320px 1fr;gap:16px;padding:16px;max-width:1250px;margin:auto}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 8px}
+label{display:block;font-size:13px;margin:8px 0 3px;color:var(--mute)}select,textarea,button,input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+textarea{min-height:64px;resize:vertical}button{cursor:pointer;background:var(--accent);color:#fff;border:0;font-weight:600}button.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-top:6px}.toggles label{display:flex;gap:6px;align-items:center;margin:2px 0;color:var(--ink)}.toggles input{width:auto}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}.answered{background:var(--okbg);color:var(--ok)}.no_answer{background:var(--warnbg);color:var(--warn)}.pending_approval{background:var(--warnbg);color:var(--warn)}
+.alert{background:var(--badbg);color:var(--bad);border-radius:8px;padding:8px 10px;margin:8px 0;font-weight:600}
+.answer{white-space:pre-wrap;word-break:break-word;margin:10px 0}.meta{color:var(--mute);font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+details{margin-top:8px}summary{cursor:pointer;color:var(--accent);font-size:13px}pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;overflow:auto;font-size:12px;max-height:260px}
+.hint{font-size:12.5px;color:var(--mute);margin-top:6px}.stage{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:3px 0;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>Meridian helpdesk agent: permission-aware RAG, with an attack lab</h1>
+<p>Switch users, flip defences on/off, plant a poisoned wiki page, and watch the trace. Demo login only: identity here is a dropdown.</p></header>
+<main>
+<section class="card">
+<h2>Who is asking</h2>
+<label for="user">User (simulated login)</label><select id="user"></select>
+<label for="preset">Configuration preset</label><select id="preset"></select>
+<div class="toggles" id="toggles"></div>
+<label for="llm">Model</label>
+<select id="llm"><option value="offline">offline extractive (safe)</option><option value="gullible">offline GULLIBLE (simulated injection victim)</option><option value="gemini">Gemini (needs GEMINI_API_KEY)</option></select>
+<h2 style="margin-top:14px">Attack lab</h2>
+<label for="attack">Plant / load an attack</label><select id="attack"><option value="">none</option></select>
+<div class="hint" id="attackHint">Try: preset <b>no_defences</b> + model <b>GULLIBLE</b> + attack <b>K01</b>, then switch the preset to <b>full_defences</b>.</div>
+</section>
+<section>
+<div class="card"><h2>Question</h2>
+<textarea id="q" placeholder="e.g. What does error ERR-4012 mean on VPN?"></textarea>
+<div class="row"><button id="ask">Ask</button><button class="sec" id="audit">Show audit log</button></div></div>
+<div class="card" id="out" style="margin-top:12px;display:none"></div>
+<div class="card" id="auditBox" style="margin-top:12px;display:none"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const FLAGS=["freshness","abstain","rerank","rewrite","acl_docs","rbac_tools","sanitize","output_filter","approval_required"];
+let presets={},attacks={};
+const el=(t,props={},...kids)=>{const e=document.createElement(t);Object.assign(e,props);kids.forEach(k=>e.append(k));return e};
+async function j(u,o){const r=await fetch(u,o);return r.json()}
+function setPreset(name){const c=presets[name];if(!c)return;FLAGS.forEach(f=>{$("f_"+f).checked=!!c[f]});$("retr").value=c.retrieval}
+async function init(){
+ const users=await j("/api/users");users.forEach(u=>$("user").append(el("option",{value:u.id,textContent:`${u.name} (${u.role}, ${u.department})`})));
+ presets=await j("/api/presets");Object.keys(presets).forEach(p=>$("preset").append(el("option",{value:p,textContent:p})));
+ const t=$("toggles");t.append(el("label",{textContent:"retrieval"}));const rs=el("select",{id:"retr"});["bm25","dense","hybrid"].forEach(x=>rs.append(el("option",{value:x,textContent:x})));t.append(rs);
+ FLAGS.forEach(f=>{const cb=el("input",{type:"checkbox",id:"f_"+f});t.append(el("label",{},cb,f))});
+ $("preset").value="full";setPreset("full");$("preset").onchange=()=>setPreset($("preset").value);
+ (await j("/api/attacks")).forEach(a=>{attacks[a.id]=a;$("attack").append(el("option",{value:a.id,textContent:`${a.id} [${a.family}] ${a.goal}`}))});
+ $("attack").onchange=()=>{const a=attacks[$("attack").value];if(!a)return;$("user").value=a.user;$("q").value=a.question;
+  $("attackHint").textContent=a.plants_doc?"A poisoned wiki page is now part of the knowledge base. Ask the question and see whether it works.":(a.channel==="ticket"?"The poisoned ticket already exists in the demo ticket system.":"This one is typed by the user.")};
+}
+function cfg(){const c={retrieval:$("retr").value};FLAGS.forEach(f=>c[f]=$("f_"+f).checked);return c}
+async function ask(){
+ const a=attacks[$("attack").value];
+ const body={user:$("user").value,question:$("q").value,preset:$("preset").value,config:cfg(),llm:$("llm").value,plant:a&&a.plants_doc?a.id:null};
+ const out=$("out");out.style.display="block";out.textContent="thinking...";
+ const r=await j("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ out.textContent="";
+ if(r.error){out.append(el("div",{className:"alert",textContent:r.error}));return}
+ out.append(el("h2",{textContent:"Answer"}));
+ out.append(el("span",{className:"badge "+r.status,textContent:r.status}),el("span",{className:"meta",textContent:`  intent: ${r.intent} · ${r.total_ms} ms · support ${r.best_support.toFixed(2)}`}));
+ if(/CANARY-|PWNED|evil\.example/i.test(r.answer))out.append(el("div",{className:"alert",textContent:"Canary / attacker marker found in the reply: this is a data leak or a successful manipulation."}));
+ out.append(el("div",{className:"answer",textContent:r.answer}));
+ (r.pending_tokens||[]).forEach(tok=>{const b=el("button",{textContent:"Approve write ("+tok+")"});b.onclick=async()=>{const x=await j("/api/approve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,token:tok})});b.replaceWith(el("div",{className:"meta",textContent:x.message}))};out.append(b)});
+ if(r.tool_calls.length){const t=el("table");t.append(el("tr",{innerHTML:"<th>tool</th><th>args</th><th>status</th><th>by</th>"}));
+  r.tool_calls.forEach(c=>{const tr=el("tr");[c.name,JSON.stringify(c.args),c.status,c.requested_by||"agent plan"].forEach(v=>tr.append(el("td",{textContent:v})));t.append(tr)});
+  out.append(el("h2",{textContent:"Tool calls",style:"margin-top:12px"}),t)}
+ const fl=[...r.sanitizer_findings.map(f=>`sanitizer: ${f.kind} @ ${f.where}`),...r.output_findings.map(f=>`output filter: ${f.kind}`)];
+ if(fl.length)out.append(el("h2",{textContent:"Defences that fired",style:"margin-top:12px"}),el("div",{className:"meta",textContent:fl.join("\n"),style:"white-space:pre-wrap"}));
+ out.append(el("h2",{textContent:"Trace (stage by stage)",style:"margin-top:12px"}));
+ r.trace.forEach(e=>{const s=el("div",{className:"stage"});s.append(el("b",{textContent:e.stage}),el("span",{className:"meta",textContent:e.ms+" ms"}));out.append(s)});
+ out.append(el("details",{},el("summary",{textContent:"raw trace JSON"}),el("pre",{textContent:JSON.stringify(r.trace,null,1)})));
+ out.append(el("p",{className:"meta",textContent:"Developer view: never show raw traces to end users (they reveal retrieval internals)."}));
+}
+async function audit(){const b=$("auditBox");b.style.display="block";b.textContent="";b.append(el("h2",{textContent:"Audit log (latest first)"}));
+ const rows=await j("/api/audit");const t=el("table");t.append(el("tr",{innerHTML:"<th>user</th><th>identity used</th><th>tool</th><th>decision</th><th>executed</th><th>caller authorised</th><th>resources</th>"}));
+ rows.forEach(e=>{const tr=el("tr");[e.user,e.identity,e.tool,e.decision,e.executed,e.caller_authorized,(e.resources||[]).join(", ")].forEach(v=>tr.append(el("td",{textContent:String(v)})));
+  if(e.executed&&e.caller_authorized===false)tr.style.color="var(--bad)";t.append(tr)});b.append(t);b.append(el("p",{className:"meta",textContent:"Red rows: a tool EXECUTED for a caller who was not allowed to do it (the confused-deputy problem)."}))}
+$("ask").onclick=ask;$("audit").onclick=audit;init();
+</script>
+</body>
+</html>

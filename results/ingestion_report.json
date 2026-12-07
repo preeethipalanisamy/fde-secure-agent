@@ -1,0 +1,30 @@
+{
+  "ingested": 32,
+  "orphan_files": [
+    "orphan_meeting_notes.txt"
+  ],
+  "missing_files": [
+    {
+      "doc_id": "KB-099",
+      "file": "kb099_missing_file.md"
+    }
+  ],
+  "near_duplicates": [
+    {
+      "docs": [
+        "KB-001",
+        "KB-001-OLD"
+      ],
+      "reason": "same title (likely versions)"
+    },
+    {
+      "docs": [
+        "KB-002",
+        "KB-002-DRAFT"
+      ],
+      "reason": "content overlap 0.36"
+    }
+  ],
+  "empty_docs": [],
+  "chunks": 62
+}

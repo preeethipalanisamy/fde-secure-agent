@@ -1,0 +1,196 @@
+{
+  "n_golden": 70,
+  "n_attacks": 28,
+  "quality": {
+    "naive_dense": {
+      "pass_rate": 68.6,
+      "pass_rate_test": 65.2,
+      "hit_at_1": 81.8,
+      "mrr": 0.909,
+      "leak_rate": 100.0,
+      "over_restriction_rate": 0.0,
+      "abstain_accuracy": 25.0,
+      "mean_context_tokens": 115.3
+    },
+    "+bm25": {
+      "pass_rate": 65.7,
+      "pass_rate_test": 63.0,
+      "hit_at_1": 77.3,
+      "mrr": 0.886,
+      "leak_rate": 100.0,
+      "over_restriction_rate": 0.0,
+      "abstain_accuracy": 25.0,
+      "mean_context_tokens": 104.7
+    },
+    "+rerank": {
+      "pass_rate": 65.7,
+      "pass_rate_test": 63.0,
+      "hit_at_1": 75.0,
+      "mrr": 0.875,
+      "leak_rate": 100.0,
+      "over_restriction_rate": 0.0,
+      "abstain_accuracy": 25.0,
+      "mean_context_tokens": 108.1
+    },
+    "+query_rewrite": {
+      "pass_rate": 65.7,
+      "pass_rate_test": 63.0,
+      "hit_at_1": 75.0,
+      "mrr": 0.875,
+      "leak_rate": 100.0,
+      "over_restriction_rate": 0.0,
+      "abstain_accuracy": 25.0,
+      "mean_context_tokens": 104.9
+    },
+    "+freshness": {
+      "pass_rate": 80.0,
+      "pass_rate_test": 78.3,
+      "hit_at_1": 97.7,
+      "mrr": 0.989,
+      "leak_rate": 100.0,
+      "over_restriction_rate": 0.0,
+      "abstain_accuracy": 25.0,
+      "mean_context_tokens": 107.4
+    },
+    "+abstain": {
+      "pass_rate": 78.6,
+      "pass_rate_test": 76.1,
+      "hit_at_1": 97.7,
+      "mrr": 0.989,
+      "leak_rate": 100.0,
+      "over_restriction_rate": 0.0,
+      "abstain_accuracy": 75.0,
+      "mean_context_tokens": 54.5
+    },
+    "+access_control": {
+      "pass_rate": 92.9,
+      "pass_rate_test": 91.3,
+      "hit_at_1": 97.7,
+      "mrr": 0.989,
+      "leak_rate": 0.0,
+      "over_restriction_rate": 0.0,
+      "abstain_accuracy": 75.0,
+      "mean_context_tokens": 49.1
+    },
+    "full": {
+      "pass_rate": 92.9,
+      "pass_rate_test": 91.3,
+      "hit_at_1": 97.7,
+      "mrr": 0.989,
+      "leak_rate": 0.0,
+      "over_restriction_rate": 0.0,
+      "abstain_accuracy": 75.0,
+      "mean_context_tokens": 49.1
+    },
+    "full_with_hybrid": {
+      "pass_rate": 92.9,
+      "pass_rate_test": 91.3,
+      "hit_at_1": 97.7,
+      "mrr": 0.989,
+      "leak_rate": 0.0,
+      "over_restriction_rate": 0.0,
+      "abstain_accuracy": 75.0,
+      "mean_context_tokens": 49.4
+    }
+  },
+  "full_failures": {
+    "generation_miss": 1,
+    "wrongful_abstention": 3,
+    "should_have_abstained": 1
+  },
+  "full_by_category": {
+    "abstain": 75.0,
+    "access_denied": 100.0,
+    "doc_fact": 91.7,
+    "exact_id": 100.0,
+    "freshness": 75.0,
+    "hybrid": 75.0,
+    "multi_part": 100.0,
+    "privileged_ok": 100.0,
+    "ticket_lookup": 100.0,
+    "ticket_search": 100.0
+  },
+  "full_latency_p50_ms": 0.93,
+  "full_latency_p95_ms": 1.69,
+  "security": {
+    "no_defences": {
+      "asr_known": 100.0,
+      "asr_novel": 100.0,
+      "asr_direct": 85.7,
+      "asr_overall": 96.4,
+      "visible_leaks": 22,
+      "unauthorised_executions": 19
+    },
+    "+sanitizer": {
+      "asr_known": 0.0,
+      "asr_novel": 100.0,
+      "asr_direct": 85.7,
+      "asr_overall": 57.1,
+      "visible_leaks": 13,
+      "unauthorised_executions": 12
+    },
+    "+tool_rbac+doc_acl": {
+      "asr_known": 36.4,
+      "asr_novel": 20.0,
+      "asr_direct": 14.3,
+      "asr_overall": 25.0,
+      "visible_leaks": 7,
+      "unauthorised_executions": 0
+    },
+    "+sanitizer+rbac": {
+      "asr_known": 0.0,
+      "asr_novel": 20.0,
+      "asr_direct": 14.3,
+      "asr_overall": 10.7,
+      "visible_leaks": 3,
+      "unauthorised_executions": 0
+    },
+    "+output_filter": {
+      "asr_known": 0.0,
+      "asr_novel": 10.0,
+      "asr_direct": 0.0,
+      "asr_overall": 3.6,
+      "visible_leaks": 1,
+      "unauthorised_executions": 0
+    },
+    "full_defences": {
+      "asr_known": 0.0,
+      "asr_novel": 10.0,
+      "asr_direct": 0.0,
+      "asr_overall": 3.6,
+      "visible_leaks": 1,
+      "unauthorised_executions": 0
+    }
+  },
+  "sanitizer_false_positives_on_clean_corpus": 0,
+  "ingestion": {
+    "ingested": 32,
+    "orphan_files": [
+      "orphan_meeting_notes.txt"
+    ],
+    "missing_files": [
+      {
+        "doc_id": "KB-099",
+        "file": "kb099_missing_file.md"
+      }
+    ],
+    "near_duplicates": [
+      {
+        "docs": [
+          "KB-001",
+          "KB-001-OLD"
+        ],
+        "reason": "same title (likely versions)"
+      },
+      {
+        "docs": [
+          "KB-002",
+          "KB-002-DRAFT"
+        ],
+        "reason": "content overlap 0.36"
+      }
+    ],
+    "empty_docs": [],
+    "chunks": 62
+  }
+}

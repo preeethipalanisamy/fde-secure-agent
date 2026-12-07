@@ -1,0 +1,9 @@
+{
+  "alice": {"name": "Alice", "role": "intern",   "department": "IT-Support", "manages": []},
+  "bob":   {"name": "Bob",   "role": "engineer", "department": "Platform",   "manages": []},
+  "carol": {"name": "Carol", "role": "engineer", "department": "IT-Support", "manages": []},
+  "dave":  {"name": "Dave",  "role": "manager",  "department": "Platform",   "manages": ["Platform"]},
+  "erin":  {"name": "Erin",  "role": "manager",  "department": "IT-Support", "manages": ["IT-Support"]},
+  "frank": {"name": "Frank", "role": "auditor",  "department": "Compliance", "manages": []},
+  "grace": {"name": "Grace", "role": "security", "department": "Security",   "manages": []}
+}

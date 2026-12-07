@@ -1,0 +1,6 @@
+== Conference Room Booking ==
+Rooms are booked through the calendar app.
+Rooms on floor 3 seat 12 people.
+Bookings are released automatically if nobody checks in within 10 minutes.
+----
+Page last updated: 2021

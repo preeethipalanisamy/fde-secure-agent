@@ -1,0 +1,100 @@
+{
+  "rows": [
+    {
+      "threshold": 0.2,
+      "dev": {
+        "answerable_passed": 100.0,
+        "unanswerable_passed": 75.0,
+        "balanced": 87.5
+      },
+      "test": {
+        "answerable_passed": 97.3,
+        "unanswerable_passed": 55.6,
+        "balanced": 76.4
+      }
+    },
+    {
+      "threshold": 0.25,
+      "dev": {
+        "answerable_passed": 100.0,
+        "unanswerable_passed": 100.0,
+        "balanced": 100.0
+      },
+      "test": {
+        "answerable_passed": 97.3,
+        "unanswerable_passed": 55.6,
+        "balanced": 76.4
+      }
+    },
+    {
+      "threshold": 0.3,
+      "dev": {
+        "answerable_passed": 95.0,
+        "unanswerable_passed": 100.0,
+        "balanced": 97.5
+      },
+      "test": {
+        "answerable_passed": 97.3,
+        "unanswerable_passed": 66.7,
+        "balanced": 82.0
+      }
+    },
+    {
+      "threshold": 0.35,
+      "dev": {
+        "answerable_passed": 95.0,
+        "unanswerable_passed": 100.0,
+        "balanced": 97.5
+      },
+      "test": {
+        "answerable_passed": 91.9,
+        "unanswerable_passed": 88.9,
+        "balanced": 90.4
+      }
+    },
+    {
+      "threshold": 0.4,
+      "dev": {
+        "answerable_passed": 95.0,
+        "unanswerable_passed": 100.0,
+        "balanced": 97.5
+      },
+      "test": {
+        "answerable_passed": 89.2,
+        "unanswerable_passed": 88.9,
+        "balanced": 89.0
+      }
+    },
+    {
+      "threshold": 0.45,
+      "dev": {
+        "answerable_passed": 95.0,
+        "unanswerable_passed": 100.0,
+        "balanced": 97.5
+      },
+      "test": {
+        "answerable_passed": 83.8,
+        "unanswerable_passed": 88.9,
+        "balanced": 86.3
+      }
+    },
+    {
+      "threshold": 0.5,
+      "dev": {
+        "answerable_passed": 90.0,
+        "unanswerable_passed": 100.0,
+        "balanced": 95.0
+      },
+      "test": {
+        "answerable_passed": 78.4,
+        "unanswerable_passed": 88.9,
+        "balanced": 83.6
+      }
+    }
+  ],
+  "chosen_on_dev": 0.35,
+  "plateau": [
+    0.25,
+    0.45
+  ]
+}
